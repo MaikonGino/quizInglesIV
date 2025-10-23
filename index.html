@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inglês IV Pro - App de Estudos</title>
+
+    <meta property="og:title" content="Inglês IV Pro - App de Estudos">
+    <meta property="og:description" content="Revise Present Perfect, Comparatives e Vocabulário de Competição para a prova.">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/1200px-Flag_of_the_United_Kingdom_%281-2%29.svg.png">
+    <meta property="og:type" content="website">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script type"module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-50 bg-gray-800 shadow-lg border-b border-gray-700">
+    <div class="container mx-auto max-w-6xl p-4 flex justify-between items-center">
+        <button onclick="app.goHome()" class="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+            <span class="text-xl font-semibold">Inglês IV Pro</span>
+        </button>
+        <button onclick="app.showHistory()" class="text-gray-300 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+        </button>
+    </div>
+</header>
+
+<div class="container mx-auto max-w-6xl p-4 sm:p-6">
+
+    <section id="screen-home" class="screen active">
+        <h1 class="text-3xl font-bold text-white mb-2">Seus Tópicos de Estudo</h1>
+        <p class="text-lg text-gray-400 mb-8">Selecione um tópico para ver os níveis e começar a praticar.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            <div id="topic-card-presentPerfect" class="topic-card bg-gray-800 rounded-xl shadow-2xl overflow-hidden transform hover:-translate-y-1 transition-all duration-300 cursor-pointer" onclick="app.selectTopic('presentPerfect')">
+                <div class="p-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                    <h2 class="text-2xl font-semibold text-white mb-2">Present Perfect</h2>
+                    <p class="text-gray-400 mb-6">Experiências de trabalho e advérbios.</p>
+                    <span class="text-sm font-medium text-blue-300">Progresso</span>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="progress-bar bg-blue-500 h-2.5 rounded-full" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+            <div id="topic-card-comparatives" class="topic-card bg-gray-800 rounded-xl shadow-2xl overflow-hidden transform hover:-translate-y-1 transition-all duration-300 cursor-pointer" onclick="app.selectTopic('comparatives')">
+                <div class="p-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-green-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 12L3 12m4 4L11 12m6 4V4m0 12l4-4m-4 4l-4-4" /></svg>
+                    <h2 class="text-2xl font-semibold text-white mb-2">Comparatives</h2>
+                    <p class="text-gray-400 mb-6">Comparando produtos e serviços.</p>
+                    <span class="text-sm font-medium text-green-300">Progresso</span>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="progress-bar bg-green-500 h-2.5 rounded-full" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+            <div id="topic-card-vocabulary" class="topic-card bg-gray-800 rounded-xl shadow-2xl overflow-hidden transform hover:-translate-y-1 transition-all duration-300 cursor-pointer" onclick="app.selectTopic('vocabulary')">
+                <div class="p-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-purple-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <h2 class="text-2xl font-semibold text-white mb-2">Competition Vocab</h2>
+                    <p class="text-gray-400 mb-6">Termos de competição e mercado.</p>
+                    <span class="text-sm font-medium text-purple-300">Progresso</span>
+                    <div class="w-full bg-gray-700 rounded-full h-2.5 mt-2"><div class="progress-bar bg-purple-500 h-2.5 rounded-full" style="width: 0%"></div></div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="screen-levels" class="screen">
+        <div class="flex justify-between items-center mb-8">
+            <h1 id="levels-title" class="text-3xl font-bold text-white"></h1>
+        </div>
+        <div id="levels-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4"></div>
+    </section>
+
+    <section id="screen-quiz" class="screen">
+        <h1 id="quiz-title" class="text-3xl font-bold text-white mb-6"></h1>
+        <div id="quiz-container" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-8 space-y-8"></div>
+        <div id="quiz-actions" class="flex flex-col sm:flex-row gap-4 mt-8">
+            <button id="submit-quiz-btn" onclick="app.submitQuiz()" class="w-full sm:w-auto flex-1 bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition-colors text-lg">Finalizar e Corrigir</button>
+            <button id="back-to-levels-btn" onclick="app.backToLevels()" class="w-full sm:w-auto flex-1 bg-gray-600 text-white font-semibold py-4 px-6 rounded-lg shadow-lg hover:bg-gray-700 transition-colors text-lg hidden">Voltar aos Níveis</button>
+        </div>
+    </section>
+
+    <section id="screen-history" class="screen">
+        <h1 class="text-3xl font-bold text-white mb-8">Histórico de Estudos</h1>
+        <div id="history-container" class="bg-gray-800 rounded-xl shadow-2xl p-6 sm:p-8"></div>
+        <button onclick="app.goHome()" class="mt-8 w-full sm:w-auto bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-gray-700 transition-colors">Voltar para Home</button>
+    </section>
+
+</div> <footer class="mt-16 pb-10 text-center text-gray-500">
+    <p class="text-sm">
+        POWERED BY
+        <a href="https://portfoliomaikongino.web.app/" target="_blank" rel="noopener noreferrer" class="font-bold tracking-wider mg-gradient-text">
+            MG PRODUÇÕES
+        </a>
+    </p>
+</footer>
+
+
+<div id="results-modal" class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black bg-opacity-75">
+    <div class="bg-gray-800 max-w-lg w-full rounded-xl shadow-2xl border border-gray-700 p-6 sm:p-8 text-center relative" id="results-modal-content">
+        <div id="results-icon-container" class="mb-4"></div>
+        <h2 id="results-title" class="text-3xl font-bold text-white mb-3"></h2>
+        <p id="results-score" class="text-5xl font-bold mb-4"></p>
+        <p id="results-message" class="text-lg text-gray-300 mb-8"></p>
+        <button onclick="app.closeResultsModal()" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition-colors text-lg">OK (Ver Correção)</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
